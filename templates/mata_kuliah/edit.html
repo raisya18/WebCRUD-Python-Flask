@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<form action="/mata_kuliah/edit/{{ mata_kuliah[0] }}" method=post>
+    <div class="mb-13 mt-3">
+        <label for="nama_matkul" class="form-label">nama_matkul : </label>
+        <input type="input" class="form-control" placeholder="Ubah Nama_matkul" name="nama_matkul" value="{{ mata_kuliah[1] }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="fakultas" class="form-label">fakultas : </label>
+        <input type="input" class="form-control" placeholder="Ubah fakultas" name="fakultas" value="{{ mata_kuliah[2] }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="sks" class="form-label">sks : </label>
+        <input type="input" class="form-control" placeholder="Ubah sks" name="sks" value="{{ mata_kuliah[3] }}">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<form action="/mata_kuliah/tambah" method="post">
+    <div class="mb-13 mt-3">
+        <label for="kode" class="form-label">kode_matkul :</label>
+        <input type="input" class="form-control" placeholder="Isi kode mata kuliah" name="kode mata kuliah" required autofocus>
+    </div>
+
+    <div class="mb-3">
+        <label for="nama" class="form-label">nama_matkul :</label>
+        <input type="input" class="form-control" placeholder="Isi nama mata kuliah" name="nama mata kuliah" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="fakultas" class="form-label">Fakultas :</label>
+        <input type="input" class="form-control" placeholder="Isi fakultas" name="fakultas" required >
+    </div>
+
+    <div class="mb-3">
+        <label for="sks" class="form-label">sks :</label>
+        <input type="input" class="form-control" placeholder="Isi sks" name="sks" required >
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+{% endblock %}

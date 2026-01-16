@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Belajar Flask</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css')}}">     
+    <script src='main.js'></script>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- kode kalian -->
+            <h3 class="one mt-4">Welcome Mahasiswa</h3>
+
+            <!-- Perlu disesuaikan href button mahasiswa -->
+            <a href="/mahasiswa/tambah" class="btn btn-primary mt-2 mb-4" role="button">Tambah Mahasiswa</a>
+            <a href="/" class="btn btn-info mt-2 mb-4" role="button">Logout</a>
+            <a href="/mata_kuliah" class="btn btn-primary mt-2 mb-4 float-right" role="button">halaman mata kuliah</a>
+            <!-- Bagian Table -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Nama</th>
+                        <th scope="col">NPM</th>
+                        <th scope="col">Jurusan</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for mahasiswa in data_mahasiswa %}
+                    <tr>
+                        <td>{{ mahasiswa[0] }}</td>
+                        <td>{{ mahasiswa[1] }}</td>
+                        <td>{{ mahasiswa[2] }}</td>
+                
+                        <td>
+                            <a href="/mahasiswa/edit/{{ mahasiswa[1] }}" class="btn btn-warning" role="button">Edit</a>
+                            <a href="/mahasiswa/delete/{{ mahasiswa[1] }}" class="btn btn-danger" role="button"
+                                onclick="return confirm('Apakah Anda Yakin Ingin Menghapus Data Ini?')">
+                                Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+  </div>
+</body>
+</html>

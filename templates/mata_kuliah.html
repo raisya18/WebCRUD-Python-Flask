@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Belajar Flask</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css')}}">     
+    <script src='main.js'></script>
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- kode kalian -->
+            <h3 class="one mt-4">list mata kuliah</h3>
+
+            <!-- Perlu disesuaikan href button mahasiswa -->
+            <a href="/mata_kuliah/tambah" class="btn btn-primary mt-2 mb-4" role="button">Tambah Matakuliah</a>
+            <a href="/" class="btn btn-info mt-2 mb-4" role="button">Logout</a>
+            <a href="/mahasiswa" class="btn btn-primary mt-2 mb-4 float-right" role="button">halaman mahasiswa</a>
+            <!-- Bagian Table -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">kode_matkul</th>
+                        <th scope="col">nama_matkul</th>
+                        <th scope="col">fakultas</th>
+                        <th scope="col">sks</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for mata_kuliah in data_mata_kuliah %}
+                    <tr>
+                        <td>{{ mata_kuliah[0] }}</td>
+                        <td>{{ mata_kuliah[1] }}</td>
+                        <td>{{ mata_kuliah[2] }}</td>
+                        <td>{{ mata_kuliah[3] }}</td>
+                
+                        <td>
+                            <a href="/mata_kuliah/edit/{{ mata_kuliah[0] }}" class="btn btn-warning" role="button">Edit</a>
+                            <a href="/mata_kuliah/delete/{{ mata_kuliah[0] }}" class="btn btn-danger" role="button"
+                                onclick="return confirm('Apakah Anda Yakin Ingin Menghapus Data Ini?')">
+                                Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+  </div>
+</body>
+</html>
